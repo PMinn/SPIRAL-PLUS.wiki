@@ -2,4 +2,5 @@
 |  變數   | 型別  | 註釋 |
 |  ----  | ----  | ----  |
 | ue_size  | const |  |
-| indexArrayOfUEsServedByUAVBS格  | [;;] |  |
+| indexArrayOfUEsServedByUAVBS  | [i*1] |  |
+| UEsPositionOfUAVBSIncluded  | {[n*2]1*j} |  |
