@@ -21,10 +21,7 @@ const values = {
     UAVandUEsDist: { type: '', description: 'UAV 及 UE 的空間直線距離' },
     UAVandUEsHorDist: { type: '', description: 'UAV 及 UE 的平面座標距離' },
     UEColor: { type: 'string', description: '地面使用者的顏色' },
-    UEsPositionOfUAVBSIncluded: {
-        type: '{[,;...];...}',
-        description: '該 UAVBS 涵蓋住的所有 UE 座標 (包含連線與未連線)'
-    },
+    UEsPositionOfUAVBSIncluded: { type: '{[,;...];...}', description: '該 UAVBS 涵蓋住的所有 UE 座標 (包含連線與未連線)' },
     UEsPositionOfUAVServedBy: { type: '{[;...],[;...],...}', description: '所有無人機連線到的 UE' },
     UEsSetStartAngle: { type: 'double', description: '選轉的起始角度 (deg)' },
     a: { type: 'double', description: '暫存 config 內的環境變數 a' },
@@ -41,6 +38,10 @@ const values = {
     center: { type: '[,]', description: '圖形中心' },
     centerUE: { type: '[,]', description: '覆蓋前的中心 (錨點 UE)' },
     commonRows: { type: '', description: '索引陣列' },
+    config: { type: '', description: '環境及系統配置' },
+    connectLineColor: { type: 'string', description: '連接線的顏色' },
+    data: { type: '', description: '資料變數(通用)' },
+    dataRate: { type: '', description: '資料' },
 }
 
 function getVariableName(content) {
@@ -66,7 +67,10 @@ function getVariableName(content) {
 
 function main() {
     var variable = {};
-    var md = '| 變數 | 型別 | 註釋 | 使用函數 |\n| ------ | ------ | ------ | ------ |\n';
+    // var md = '| 變數 | 型別 | 註釋 | 使用函數 |\n';
+    var md = '| 變數 | 型別 | 註釋 |\n';
+    // md += '| ------ | ------ | ------ | ------ |\n';
+    md += '| ------ | ------ | ------ |\n';
     const files = fs.readdirSync(targetFolderPath)
         .map(fileName => ({ path: path.join(targetFolderPath, fileName), fileName: fileName }))
         .filter(isFile)
@@ -87,7 +91,8 @@ function main() {
     }
     var variableArray = Object.keys(variable);
     variableArray.sort();
-    md += variableArray.map(v => `| ${v} | ${values[v] && values[v].type ? values[v].type : ''} | ${values[v] && values[v].description ? values[v].description : ''} | ${variable[v].map(f => f.replace('.m', '')).join(',')} |`).join('\n');
+    // md += variableArray.map(v => `| ${v} | ${values[v] ? values[v].type : ''} | ${values[v] ? values[v].description : ''} | ${variable[v].map(f => f.replace('.m', '')).join(',')} |`).join('\n');
+    md += variableArray.map(v => `| ${v} | ${values[v] ? values[v].type : ''} | ${values[v] ? values[v].description : ''}  |`).join('\n');
     try {
         fs.writeFileSync(`${saveToFolderPath}Variable.md`, md);
     } catch (err) {
