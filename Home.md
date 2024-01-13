@@ -1,1 +1,1 @@
-Welcome to the Deployment-of-UAV-BSs wiki!
+Welcome to the SPIRAL-PLUS wiki!

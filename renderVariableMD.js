@@ -4,6 +4,9 @@ const path = require('path');
 const targetFolderPath = '../Deployment-of-UAV-BSs/matlab';
 const saveToFolderPath = './';
 
+const pageTitle = '變數列表';
+const pageDescription = '';
+
 const isFile = file => fs.lstatSync(file.path).isFile();
 
 const values = {
@@ -67,8 +70,9 @@ function getVariableName(content) {
 
 function main() {
     var variable = {};
-    // var md = '| 變數 | 型別 | 註釋 | 使用函數 |\n';
-    var md = '| 變數 | 型別 | 註釋 |\n';
+    var md = `# ${pageTitle}\n${pageDescription}\n\n`;
+    // md += '| 變數 | 型別 | 註釋 | 使用函數 |\n';
+    md += '| 變數 | 型別 | 註釋 |\n';
     // md += '| ------ | ------ | ------ | ------ |\n';
     md += '| ------ | ------ | ------ |\n';
     const files = fs.readdirSync(targetFolderPath)
